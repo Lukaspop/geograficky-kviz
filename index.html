@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Geografický kvíz – vyjmenujte co nejvíce států světa nebo vybraného kontinentu v časovém limitu.">
-  <title>Geografický kvíz – Státy světa</title>
+  <meta name="description" content="Geografický kvíz: vyjmenujte co nejvíce států světa nebo vybraného kontinentu v časovém limitu.">
+  <meta name="author" content="Marek Příbrský">
+  <title>Geografický kvíz: Státy světa</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="lista">
     <div class="lista-radek">
-      <h1 class="logo">Geografický kvíz <span>Státy světa</span></h1>
+      <h1 class="logo"><span class="logo-ikona" aria-hidden="true">🌍</span> Geografický kvíz <span>Státy světa</span></h1>
       <nav class="rezimy" aria-label="Herní režim">
         <a href="#svet" data-rezim="svet">Celý svět</a>
         <a href="#evropa" data-rezim="evropa">Evropa</a>
@@ -29,6 +30,7 @@
       <div class="ukazatel">
         <span class="ukazatel-popis">Uhodnuto</span>
         <span class="ukazatel-hodnota" id="skore" aria-live="polite">0 / 0</span>
+        <span class="postup" aria-hidden="true"><span id="postup"></span></span>
       </div>
       <label class="vstup">
         <span class="skryte">Napište název státu</span>
@@ -57,30 +59,33 @@
       <div class="popisek" id="popisek" hidden></div>
     </section>
 
-    <section class="rekordy" aria-labelledby="rekordy-nadpis">
-      <h2 id="rekordy-nadpis">Osobní rekordy</h2>
-      <table class="rekordy-tabulka">
-        <thead>
-          <tr>
-            <th scope="col">Režim</th>
-            <th scope="col">Nejvíce uhodnuto</th>
-            <th scope="col">Čas</th>
-          </tr>
-        </thead>
-        <tbody id="rekordy"></tbody>
-      </table>
-    </section>
+    <aside class="bocni">
+      <section class="rekordy" aria-labelledby="rekordy-nadpis">
+        <h2 id="rekordy-nadpis"><span aria-hidden="true">🏆</span> Osobní rekordy</h2>
+        <table class="rekordy-tabulka">
+          <thead>
+            <tr>
+              <th scope="col">Režim</th>
+              <th scope="col">Nejvíce uhodnuto</th>
+              <th scope="col">Čas</th>
+            </tr>
+          </thead>
+          <tbody id="rekordy"></tbody>
+        </table>
+      </section>
 
-    <section class="seznam-panel" aria-labelledby="seznam-nadpis">
-      <h2 id="seznam-nadpis">Uhodnuté státy</h2>
-      <div class="seznam" id="seznam"></div>
-    </section>
+      <section class="seznam-panel" aria-labelledby="seznam-nadpis">
+        <h2 id="seznam-nadpis"><span aria-hidden="true">🗺️</span> Uhodnuté státy</h2>
+        <div class="seznam" id="seznam"></div>
+      </section>
+
+      <footer class="paticka">
+        <p>Autor: <strong>Marek Příbrský</strong></p>
+        <p>Semestrální projekt 4IZ268 · Mapa: Natural Earth (volné dílo)</p>
+      </footer>
+    </aside>
   </main>
 
-  <footer class="paticka">
-    <p>Semestrální projekt 4IZ268 · Mapové podklady: Natural Earth (volné dílo)</p>
-  </footer>
-
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
