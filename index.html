@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Geografický kvíz – vyjmenujte co nejvíce států světa nebo vybraného kontinentu v časovém limitu.">
+  <title>Geografický kvíz – Státy světa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="lista">
+    <div class="lista-radek">
+      <h1 class="logo">Geografický kvíz <span>Státy světa</span></h1>
+      <nav class="rezimy" aria-label="Herní režim">
+        <a href="#svet" data-rezim="svet">Celý svět</a>
+        <a href="#evropa" data-rezim="evropa">Evropa</a>
+        <a href="#asie" data-rezim="asie">Asie</a>
+        <a href="#afrika" data-rezim="afrika">Afrika</a>
+        <a href="#severni-amerika" data-rezim="severni-amerika">Severní Amerika</a>
+        <a href="#jizni-amerika" data-rezim="jizni-amerika">Jižní Amerika</a>
+        <a href="#oceanie" data-rezim="oceanie">Austrálie a Oceánie</a>
+      </nav>
+    </div>
+    <div class="lista-radek ovladani">
+      <div class="ukazatel">
+        <span class="ukazatel-popis">Čas</span>
+        <span class="ukazatel-hodnota" id="casovac">15:00</span>
+      </div>
+      <div class="ukazatel">
+        <span class="ukazatel-popis">Uhodnuto</span>
+        <span class="ukazatel-hodnota" id="skore" aria-live="polite">0 / 0</span>
+      </div>
+      <label class="vstup">
+        <span class="skryte">Napište název státu</span>
+        <input type="text" id="odpoved" placeholder="Spusťte hru a pište názvy států…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+      </label>
+      <button type="button" class="tlacitko tlacitko-hlavni" id="spustit">Spustit hru</button>
+      <button type="button" class="tlacitko tlacitko-vzdat" id="vzdat" disabled>Vzdát hru</button>
+    </div>
+  </header>
+
+  <main class="obsah">
+    <p class="hlaska" id="hlaska" role="status"></p>
+
+    <section class="mapa-panel" aria-label="Mapa světa">
+      <div class="mapa" id="mapa">
+        <div class="nacitani" id="nacitani">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Načítám mapu a seznam států…</span>
+        </div>
+      </div>
+      <div class="zoom" role="group" aria-label="Přiblížení mapy">
+        <button type="button" class="zoom-tlacitko" id="priblizit" title="Přiblížit" aria-label="Přiblížit">+</button>
+        <button type="button" class="zoom-tlacitko" id="oddalit" title="Oddálit" aria-label="Oddálit">−</button>
+        <button type="button" class="zoom-tlacitko zoom-reset" id="resetZoom" title="Původní zobrazení">Reset</button>
+      </div>
+      <div class="popisek" id="popisek" hidden></div>
+    </section>
+
+    <section class="rekordy" aria-labelledby="rekordy-nadpis">
+      <h2 id="rekordy-nadpis">Osobní rekordy</h2>
+      <table class="rekordy-tabulka">
+        <thead>
+          <tr>
+            <th scope="col">Režim</th>
+            <th scope="col">Nejvíce uhodnuto</th>
+            <th scope="col">Čas</th>
+          </tr>
+        </thead>
+        <tbody id="rekordy"></tbody>
+      </table>
+    </section>
+
+    <section class="seznam-panel" aria-labelledby="seznam-nadpis">
+      <h2 id="seznam-nadpis">Uhodnuté státy</h2>
+      <div class="seznam" id="seznam"></div>
+    </section>
+  </main>
+
+  <footer class="paticka">
+    <p>Semestrální projekt 4IZ268 · Mapové podklady: Natural Earth (volné dílo)</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
